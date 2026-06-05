@@ -16,11 +16,8 @@ Existing customer address records are not changed.
 
 ### scssphp 2.x replaces scssphp 1.x
 
-`scssphp/scssphp` was bumped from `v1.12.0` to `v2.1.0`, a full dart-sass port. Plugins using the library directly must migrate to the v2.x API:
+`scssphp/scssphp` was bumped from `v1.12.0` to `v2.1.0`, a full dart-sass port. Two changes are relevant for themes:
 
-* `Compiler` is now `final` with an argument-less constructor; `compileString()` returns a `CompilationResult`, so call `getCss()`.
-* `OutputStyle` is a string-backed enum (`COMPRESSED`, `EXPANDED`).
-* `Colors::colorNameToRGBa()` is now private — use `Colors::colorNameToColor()` (returns `?SassColor`). `SCSSValidator` was adapted accordingly.
 * SCSS color arithmetic (e.g. `#fff + #000`) is rejected; use Sass color functions.
 * The library's integrated cache and CLI were removed.
 
