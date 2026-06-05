@@ -16,8 +16,9 @@ Existing customer address records are not changed.
 
 ### scssphp 2.x replaces scssphp 1.x
 
-`scssphp/scssphp` was bumped from `v1.12.0` to `v2.1.0`, a full dart-sass port. Two changes are relevant for themes:
+`scssphp/scssphp` was bumped from `v1.12.0` to `v2.1.0`, a full dart-sass port. Changes relevant for themes:
 * SCSS color arithmetic (e.g. `#fff + #000`) is rejected (use Sass color functions).
+* `@import` of a plain CSS file with an explicit `.css` extension is no longer inlined and stays a literal `@import`. Drop the extension to keep inlining the file contents.
 * The library's integrated cache and CLI were removed.
 
 #### Optional SCSS compile cache
