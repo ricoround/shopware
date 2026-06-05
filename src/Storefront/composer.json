@@ -34,7 +34,7 @@
         "league/flysystem": "^3.13.0",
         "league/flysystem-local": "^3.29.0",
         "meyfa/php-svg": "^0.16.1",
-        "scssphp/scssphp": "^2.1",
+        "scssphp/scssphp": "v2.1.0",
         "shopware/core": "*",
         "symfony/asset": "~7.4.0",
         "symfony/cache": "~7.4.12",

@@ -16,7 +16,7 @@ Existing customer address records are not changed.
 
 ### scssphp 2.x replaces scssphp 1.x
 
-`scssphp/scssphp` was bumped from `v1.12.0` to `^2.1`. v2.x is a full rewrite as a port of dart-sass and is spec-compliant. Plugin authors using `scssphp/scssphp` directly need to migrate to the v2.x API. Highlights:
+`scssphp/scssphp` was bumped from `v1.12.0` to `v2.1.0`. v2.x is a full rewrite as a port of dart-sass and is spec-compliant. Plugin authors using `scssphp/scssphp` directly need to migrate to the v2.x API. Highlights:
 
 * `ScssPhp\ScssPhp\Compiler` is now `final` and its constructor takes no arguments. The integrated cache option of v1.x has been removed.
 * `ScssPhp\ScssPhp\OutputStyle` is a string-backed enum (`OutputStyle::COMPRESSED`, `OutputStyle::EXPANDED`). Identity comparisons against the cases continue to work; if you store the value as a string, use `OutputStyle::fromString()` / `OutputStyle::toString()`.
