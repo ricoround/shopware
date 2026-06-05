@@ -220,4 +220,23 @@ class ScssCacheKeyGeneratorTest extends TestCase
 
         static::assertStringStartsWith('scss_compiler_', $key);
     }
+
+    #[TestDox('reduces a resource import-path to a stable type label, so distinct resources share a key')]
+    public function testGenerateUsesStableLabelForResourceImportPaths(): void
+    {
+        $streamA = fopen('php://memory', 'rb');
+        $streamB = fopen('php://memory', 'rb');
+        static::assertIsResource($streamA);
+        static::assertIsResource($streamB);
+
+        try {
+            $a = $this->generator->generate('body{color:red}', null, OutputStyle::COMPRESSED, [$streamA]);
+            $b = $this->generator->generate('body{color:red}', null, OutputStyle::COMPRESSED, [$streamB]);
+        } finally {
+            fclose($streamA);
+            fclose($streamB);
+        }
+
+        static::assertSame($a, $b);
+    }
 }

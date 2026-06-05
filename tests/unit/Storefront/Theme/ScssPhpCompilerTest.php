@@ -49,6 +49,20 @@ class ScssPhpCompilerTest extends TestCase
         );
     }
 
+    #[TestDox('compiles from the file path, ignoring the inline scss, when the path exists')]
+    public function testCompilesScssFromExistingFilePath(): void
+    {
+        $scssCompiler = new ScssPhpCompiler();
+
+        $compiled = $scssCompiler->compileString(
+            new CompilerConfiguration([]),
+            'body { color: #000000; }',
+            __DIR__ . '/fixtures/ScssPhpCompiler/from-file.scss'
+        );
+
+        static::assertSame('body { background-color: #123456; }', trim((string) preg_replace('/\r?\n\s*/', ' ', $compiled)));
+    }
+
     #[TestDox('falls back to the inline scss when the given path does not exist')]
     public function testFallsBackToInlineScssWhenPathMissing(): void
     {
