@@ -33,6 +33,7 @@
         "doctrine/dbal": "~4.4.0",
         "league/flysystem": "^3.13.0",
         "league/flysystem-local": "^3.29.0",
+        "league/flysystem-memory": "^3.10.3",
         "meyfa/php-svg": "^0.16.1",
         "scssphp/scssphp": "v2.1.0",
         "shopware/core": "*",
@@ -59,7 +60,6 @@
         "twig/twig": "^3.26.0"
     },
     "require-dev": {
-        "league/flysystem-memory": "^3.10.3",
         "symfony/css-selector": "~7.4.0",
         "phpunit/phpunit": "^11.5.19"
     }
