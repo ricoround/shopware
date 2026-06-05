@@ -106,7 +106,7 @@ class ThemeCompileCommandTest extends TestCase
             ->with(static::anything(), false)
             ->willReturn([$salesChannelId => $themeId]);
 
-        $commandTester = new CommandTester(new ThemeCompileCommand($themeService, $themeProvider));
+        $commandTester = new CommandTester(new ThemeCompileCommand($themeService, $themeProvider, new NativeClock()));
 
         $commandTester->execute(['--use-cache' => true]);
         $commandTester->assertCommandIsSuccessful();

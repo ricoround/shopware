@@ -23,8 +23,8 @@
         <service id="ScssPhp\ScssPhp\Compiler" />
 
         <service id="Shopware\Storefront\Theme\ScssPhpCompiler">
-            <argument key="$compiler" type="service" id="ScssPhp\ScssPhp\Compiler"/>
-            <argument key="$filesystem" type="service" id="Symfony\Component\Filesystem\Filesystem"/>
+            <argument type="service" key="$compiler" id="ScssPhp\ScssPhp\Compiler"/>
+            <argument type="service" key="$filesystem" id="Symfony\Component\Filesystem\Filesystem"/>
         </service>
 
         <service id="storefront.scss_cache_key_generator.filesystem" class="League\Flysystem\Filesystem">
