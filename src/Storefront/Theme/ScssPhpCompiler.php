@@ -4,7 +4,6 @@ namespace Shopware\Storefront\Theme;
 
 use ScssPhp\ScssPhp\Compiler;
 use ScssPhp\ScssPhp\OutputStyle;
-use Shopware\Core\Framework\Feature;
 use Shopware\Core\Framework\Log\Package;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -18,27 +17,10 @@ class ScssPhpCompiler extends AbstractScssCompiler
 
     private readonly Filesystem $filesystem;
 
-    /**
-     * @param array<string, mixed>|null $cacheOptions
-     *
-     * @deprecated tag:v6.8.0 - reason:becomes-internal - $cacheOptions parameter will be removed; the scssphp v2.x library has no integrated cache. Register the {@see CachedScssCompiler} decorator instead.
-     */
     public function __construct(
-        ?array $cacheOptions = null,
         ?Compiler $compiler = null,
         ?Filesystem $filesystem = null,
     ) {
-        if ($cacheOptions !== null) {
-            Feature::triggerDeprecationOrThrow(
-                'v6.8.0.0',
-                \sprintf(
-                    'Passing $cacheOptions to %s::__construct() will be removed in v6.8.0; scssphp v2.x has no integrated cache. Register the %s decorator instead.',
-                    self::class,
-                    CachedScssCompiler::class,
-                ),
-            );
-        }
-
         $this->compiler = $compiler ?? new Compiler();
         $this->filesystem = $filesystem ?? new Filesystem();
     }
