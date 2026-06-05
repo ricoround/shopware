@@ -3,7 +3,11 @@
 namespace Shopware\Tests\Unit\Storefront\Theme;
 
 use League\Flysystem\Filesystem;
+use League\Flysystem\FilesystemOperator;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
+use League\Flysystem\UnableToCheckFileExistence;
+use League\Flysystem\UnableToReadFile;
+use League\Flysystem\UnableToRetrieveMetadata;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
@@ -175,5 +179,45 @@ class ScssCacheKeyGeneratorTest extends TestCase
         $imports = $this->generator->findImports($scss, ['/base']);
 
         static::assertSame([], $imports);
+    }
+
+    #[TestDox('treats a fileExists() FilesystemException as a missing file')]
+    public function testFindImportsTreatsFileExistsExceptionAsMissing(): void
+    {
+        $filesystem = $this->createMock(FilesystemOperator::class);
+        $filesystem->method('fileExists')
+            ->willThrowException(UnableToCheckFileExistence::forLocation('/base/button.scss'));
+
+        $generator = new ScssCacheKeyGenerator($filesystem);
+
+        static::assertSame([], $generator->findImports('@import "button";', ['/base']));
+    }
+
+    #[TestDox('records the import but stops recursing when read() throws a FilesystemException')]
+    public function testFindImportsStopsRecursingWhenReadThrows(): void
+    {
+        $filesystem = $this->createMock(FilesystemOperator::class);
+        $filesystem->method('fileExists')->willReturn(true);
+        $filesystem->method('read')
+            ->willThrowException(UnableToReadFile::fromLocation('/base/button.scss'));
+
+        $generator = new ScssCacheKeyGenerator($filesystem);
+
+        static::assertSame(['/base/button.scss'], $generator->findImports('@import "button";', ['/base']));
+    }
+
+    #[TestDox('falls back to a zero mtime when lastModified() throws a FilesystemException')]
+    public function testGenerateUsesZeroMtimeWhenLastModifiedThrows(): void
+    {
+        $filesystem = $this->createMock(FilesystemOperator::class);
+        $filesystem->method('fileExists')->willReturn(true);
+        $filesystem->method('lastModified')
+            ->willThrowException(UnableToRetrieveMetadata::lastModified('/theme/all.scss'));
+
+        $generator = new ScssCacheKeyGenerator($filesystem);
+
+        $key = $generator->generate('body{color:red}', '/theme/all.scss', OutputStyle::COMPRESSED, []);
+
+        static::assertStringStartsWith('scss_compiler_', $key);
     }
 }

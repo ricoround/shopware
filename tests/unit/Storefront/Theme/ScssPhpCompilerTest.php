@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use ScssPhp\ScssPhp\OutputStyle;
 use Shopware\Storefront\Theme\CompilerConfiguration;
 use Shopware\Storefront\Theme\ScssPhpCompiler;
+use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * @internal
@@ -46,6 +47,23 @@ class ScssPhpCompilerTest extends TestCase
             'body { background-color: #123456; }',
             trim((string) preg_replace('/\r?\n\s*/', ' ', $compiled))
         );
+    }
+
+    #[TestDox('falls back to the inline scss when the given path does not exist')]
+    public function testFallsBackToInlineScssWhenPathMissing(): void
+    {
+        $filesystem = $this->createMock(Filesystem::class);
+        $filesystem->method('exists')->willReturn(false);
+
+        $scssCompiler = new ScssPhpCompiler(filesystem: $filesystem);
+
+        $compiled = $scssCompiler->compileString(
+            new CompilerConfiguration([]),
+            '$background: #123456; body { background-color: $background; }',
+            'any/missing/path.scss'
+        );
+
+        static::assertSame('body { background-color: #123456; }', trim((string) preg_replace('/\r?\n\s*/', ' ', $compiled)));
     }
 
     public static function compilationProvider(): \Generator
