@@ -1,16 +1,14 @@
 .sw-condition-operator-select {
-    background-color: var(--color-background-primary-default);
     min-width: var(--scale-size-128);
     position: relative;
     flex-shrink: 0;
-    height: 100%;
 
+    // Background + border in the critical state. The default-state background
+    // is owned by the inner .sw-block-field__block (see sw-select-base.scss),
+    // so we don't paint a redundant one here that would peek out when the
+    // wrapper is slightly taller than the bordered block.
     &.has--error {
         background: var(--color-background-critical-default);
         border-color: var(--color-border-critical-default);
-    }
-
-    .sw-condition-operator-select__select {
-        height: 100%;
     }
 }

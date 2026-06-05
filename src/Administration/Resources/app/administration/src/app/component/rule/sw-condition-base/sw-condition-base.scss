@@ -1,12 +1,19 @@
 .sw-condition {
     width: 100%;
 
+    // Every grid cell snaps to the 48px row baseline. Centering happens at
+    // the cell level so children don't cascade-inflate one another.
     .sw-condition__container {
         display: grid;
         gap: var(--scale-size-4);
         width: 100%;
-        align-items: start;
+        align-items: center;
         grid-template-columns: var(--scale-size-256) 1fr auto;
+
+        > * {
+            min-height: var(--scale-size-48);
+            max-height: var(--scale-size-48);
+        }
 
         &.has--error {
             border: 1px solid var(--color-border-critical-default);
@@ -20,43 +27,7 @@
         }
     }
 
-    .sw-block-field {
-        margin: var(--scale-size-12) 0 0;
-        border: 1px solid var(--color-border-primary-default);
-        border-radius: var(--border-radius-xs);
-        background: var(--color-background-primary-default);
-        overflow: hidden;
-
-        &.sw-field {
-            margin: 0;
-        }
-
-        &.sw-field--datepicker {
-            display: grid;
-            grid-template-columns: 1fr auto;
-
-            .sw-field__hint {
-                margin: 0;
-                padding: 0 var(--scale-size-16);
-                border-left: 1px solid var(--color-border-primary-default);
-            }
-        }
-
-        .sw-block-field__block {
-            height: 100%;
-            align-items: flex-start;
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-        }
-
-        .sw-field__addition {
-            height: 100%;
-        }
-    }
-
     .sw-condition__context-button {
-        height: 100%;
         width: var(--scale-size-40);
         position: relative;
         border-radius: var(--border-radius-button);
@@ -77,12 +48,6 @@
         background: var(--color-interaction-secondary-hover);
     }
 
-    .sw-tagged-field .sw-tagged-field__inner,
-    .sw-single-select .sw-single-select__inner {
-        border: none;
-        border-radius: 0;
-    }
-
     .sw-condition__condition-value {
         display: grid;
         gap: var(--scale-size-4);
@@ -92,19 +57,89 @@
 
     .sw-condition__value-content {
         display: flex;
+        align-items: center;
         gap: var(--scale-size-4);
-        height: 100%;
-
-        .sw-field {
-            min-width: var(--scale-size-96);
-        }
-
-        .mt-field {
-            margin: 0;
-        }
 
         & > div:last-of-type {
             width: 100%;
         }
+
+        & > * {
+            min-height: var(--scale-size-48);
+            max-height: var(--scale-size-48);
+        }
+    }
+
+    // Both Meteor's mt-field and the legacy sw-field default to a stacked-form
+    // margin-bottom. Rule-builder rows lay out horizontally, so that vertical
+    // margin is layout junk — drop it scoped to .sw-condition.
+    .mt-field,
+    .sw-field {
+        margin: 0;
+    }
+
+    // Inner blocks (legacy + Meteor) anchor to the 48px row. The max-height
+    // + overflow: hidden combo is what enforces truncation.
+    .sw-block-field__block {
+        display: flex;
+        align-items: center;
+        min-height: var(--scale-size-48);
+        max-height: var(--scale-size-48);
+        overflow: hidden;
+    }
+
+    // Long single-line content truncates with ellipsis instead of wrapping.
+    // Targets the actual text-bearing elements across legacy + Meteor field
+    // chrome (selection text, input, textarea).
+    input,
+    textarea,
+    .sw-single-select__selection-text,
+    .sw-entity-single-select__selection-text {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    // Multi-select chips: single row, vertically centered, horizontally
+    // scrollable when they overflow. The base sw-select-selection-list rule
+    // wraps chips and pins them via an 8px top margin; both are wrong in a
+    // single-row context, so override them here. The sw-label inside each
+    // chip carries its own bottom margin (for stacked layouts) — drop it so
+    // the chip sits exactly in the row center.
+    .sw-select-selection-list {
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        .sw-select-selection-list__item-holder {
+            margin: 0 var(--scale-size-6) 0 0;
+            line-height: normal;
+        }
+
+        .sw-select-selection-list__load-more {
+            margin-top: 0;
+        }
+
+        .sw-label {
+            margin: 0;
+        }
+    }
+
+    // sw-tagged-field's tag-list wraps content-width by default; force it to
+    // span the bordered block so input + tags fill the cell.
+    .sw-tagged-field__tag-list {
+        width: 100%;
+    }
+
+    // Strip the doubled border from legacy inner blocks. Border + radius
+    // belong to the outer field chrome, not the inner block.
+    .sw-single-select__inner,
+    .sw-entity-single-select__inner,
+    .sw-entity-multi-select__inner,
+    .sw-entity-multi-id-select__inner,
+    .sw-tagged-field__inner {
+        border: none;
+        border-radius: 0;
     }
 }

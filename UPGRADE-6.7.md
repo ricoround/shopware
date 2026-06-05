@@ -1,5 +1,18 @@
 # 6.7.12.0
 
+## Rule builder form fields aligned to Meteor default size
+
+Inside the rule builder (`.sw-condition` scope), legacy form components
+(`sw-single-select`, `sw-entity-single-select`, `sw-entity-multi-select`,
+`sw-entity-multi-id-select`, `sw-tagged-field`) are normalized to the
+Meteor default row height (`var(--scale-size-48)`) and their inner border
+has been removed. Plugin
+SCSS that targeted `.sw-condition .sw-block-field` or that relied on the
+previous absolute positioning of `.sw-condition-generic__unit-menu` must
+be updated to scope styles directly to the legacy component (e.g.
+`.sw-condition .sw-single-select`) or to the new flex layout of the
+unit menu.
+
 ## Deprecation of `sw_settings_mailer_headline_agent` twig block
 
 The block `sw_settings_mailer_headline_agent` in `src/Administration/Resources/app/administration/src/module/sw-settings-mailer/page/sw-settings-mailer/sw-settings-mailer.html.twig` has been deprecated and will be removed in v6.8.0.

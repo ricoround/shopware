@@ -39,6 +39,7 @@ yalc.lock
 .kite/
 .codewhispererignore
 .chunkhound*
+docs/superpowers/
 
 # GIT worktrees
 .worktrees
