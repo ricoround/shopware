@@ -25,19 +25,12 @@ class ScssPhpCompiler extends AbstractScssCompiler
         $this->filesystem = $filesystem ?? new Filesystem();
     }
 
-    /**
-     * Resets the injected Compiler's settable state to its scssphp defaults so consecutive
-     * compileString() calls don't inherit each other's output style or import paths.
-     */
-    public function reset(): void
-    {
-        $this->compiler->setOutputStyle(OutputStyle::EXPANDED);
-        $this->compiler->setImportPaths([]);
-    }
-
     public function compileString(AbstractCompilerConfiguration $config, string $scss, ?string $path = null): string
     {
-        $this->reset();
+        // Reset the injected Compiler's settable state to its scssphp defaults so consecutive
+        // compileString() calls don't inherit each other's output style or import paths.
+        $this->compiler->setOutputStyle(OutputStyle::EXPANDED);
+        $this->compiler->setImportPaths([]);
 
         $outputStyle = $config->getValue('outputStyle');
         if ($outputStyle === OutputStyle::COMPRESSED || $outputStyle === OutputStyle::EXPANDED) {

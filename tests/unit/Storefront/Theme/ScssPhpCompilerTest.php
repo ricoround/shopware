@@ -30,6 +30,24 @@ class ScssPhpCompilerTest extends TestCase
         static::assertSame($expected, trim((string) preg_replace('/\r?\n\s*/', ' ', $compiled)));
     }
 
+    #[TestDox('does not inherit output style or import paths across consecutive compiles')]
+    public function testConsecutiveCompilesDoNotLeakState(): void
+    {
+        $scssCompiler = new ScssPhpCompiler();
+        $scss = '$background: #123456; body { background-color: $background; }';
+
+        $scssCompiler->compileString(
+            new CompilerConfiguration(['outputStyle' => OutputStyle::COMPRESSED]),
+            $scss
+        );
+        $compiled = $scssCompiler->compileString(new CompilerConfiguration([]), $scss);
+
+        static::assertSame(
+            'body { background-color: #123456; }',
+            trim((string) preg_replace('/\r?\n\s*/', ' ', $compiled))
+        );
+    }
+
     public static function compilationProvider(): \Generator
     {
         yield 'empty config (default expanded output)' => [
