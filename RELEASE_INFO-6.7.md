@@ -17,13 +17,14 @@ Existing customer address records are not changed.
 ### scssphp 2.x replaces scssphp 1.x
 
 `scssphp/scssphp` was bumped from `v1.12.0` to `v2.1.0`, a full dart-sass port. Two changes are relevant for themes:
-
-* SCSS color arithmetic (e.g. `#fff + #000`) is rejected; use Sass color functions.
+* SCSS color arithmetic (e.g. `#fff + #000`) is rejected (use Sass color functions).
 * The library's integrated cache and CLI were removed.
 
 #### Optional SCSS compile cache
 
-Since v2.x ships no cache, the new `CachedScssCompiler` decorator takes over — wired by default, backed by `cache.app.taggable` (tag `scss_compiler`, 1h lifetime). Caching is **opt-in per call and off by default**: enable it with `theme:compile --use-cache` or by adding `ThemeService::STATE_USE_THEME_CACHE` to the `Context`. Override the service to change the pool, lifetime, or tags, and flush with `invalidateTags(['scss_compiler'])`.
+Since v2.x ships no cache, the new `CachedScssCompiler` decorator takes over, backed by `cache.app.taggable` (tag `scss_compiler`, 1h lifetime).
+Caching is **opt-in per call and off by default**: enable it with `theme:compile --use-cache` or by adding `ThemeService::STATE_USE_THEME_CACHE` to the `Context`.
+Override the service to change the pool, lifetime, or tags, and flush with `invalidateTags(['scss_compiler'])`.
 
 ## API
 
